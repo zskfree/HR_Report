@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>人力资源月报：2025年11月</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #f8fafc; /* Slate 50 */
+            color: #334155; /* Slate 700 */
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        /* Chart Container Strategy */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            max-height: 400px;
+            margin: 0 auto;
+        }
+
+        .chart-container-sm {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            max-height: 300px;
+            margin: 0 auto;
+        }
+
+        /* Tab Transitions */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Card Hover Effects */
+        .stat-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-teal-600 text-white p-2 rounded-lg">
+                    <i class="fa-solid fa-chart-line text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-slate-800">人力资源月报 Dashboard</h1>
+                    <p class="text-xs text-slate-500">运营分析与人才效能盘点 | 2025年11月</p>
+                </div>
+            </div>
+            <div class="flex space-x-2">
+                <div class="text-sm text-slate-500 flex items-center bg-slate-100 px-3 rounded-full">
+                    <i class="fa-regular fa-clock mr-2"></i> 生成时间: 2026-01-20 14:46:59
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-8">
+
+        <!-- Section 1: Executive Summary (Key Insights) -->
+        <section>
+            <div class="mb-4">
+                <h2 class="text-lg font-bold text-slate-800 flex items-center">
+                    <i class="fa-solid fa-lightbulb text-amber-500 mr-2"></i> 01. 关键洞察 (Executive Summary)
+                </h2>
+                <p class="text-sm text-slate-600 mt-1">本月核心管理结论，重点关注人才规模变动、稳定性风险及效能问题。</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Insight 1 -->
+                <div class="bg-white p-5 rounded-xl border-l-4 border-teal-500 shadow-sm stat-card">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-bold text-slate-700">人才规模</h3>
+                        <i class="fa-solid fa-users text-teal-100 text-2xl"></i>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        期末在职 <span class="font-bold text-teal-600">2348</span> 人，
+                        本月净增 <strong class="text-green-600">29</strong> 人。
+                    </p>
+                </div>
+
+                <!-- Insight 2 -->
+                <div class="bg-white p-5 rounded-xl border-l-4 border-orange-500 shadow-sm stat-card">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-bold text-slate-700">稳定性预警</h3>
+                        <i class="fa-solid fa-triangle-exclamation text-orange-100 text-2xl"></i>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        本月离职率 <span class="font-bold text-orange-600">3.11%</span>
+                        
+                        (环比上升 0.77%)
+                        。
+                    </p>
+                </div>
+
+                <!-- Insight 3 -->
+                <div class="bg-white p-5 rounded-xl border-l-4 border-blue-500 shadow-sm stat-card">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-bold text-slate-700">效能观察</h3>
+                        <i class="fa-solid fa-stopwatch text-blue-100 text-2xl"></i>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        人均月工时 <span class="font-bold text-slate-800">186.17h</span>，
+                        考勤不完整率 32.94%。
+                    </p>
+                </div>
+
+                <!-- Insight 4 -->
+                <div class="bg-white p-5 rounded-xl border-l-4 border-purple-500 shadow-sm stat-card">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="font-bold text-slate-700">关键部门</h3>
+                        <i class="fa-solid fa-chess-king text-purple-100 text-2xl"></i>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        
+                        <span class="font-bold text-purple-600">数据智能部</span> 离职率最高 (4.3%)，需重点关注。
+                        
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Vitality Monitor (Data Grid) -->
+        <section>
+            <div class="mb-4 flex justify-between items-end">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-800 flex items-center">
+                        <i class="fa-solid fa-heart-pulse text-rose-500 mr-2"></i> 02. 组织活力监测 (Vital Metrics)
+                    </h2>
+                    <p class="text-sm text-slate-600 mt-1">核心人力指标月度监控，对比上月变化。</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <!-- Metric 1 -->
+                <div class="bg-white p-4 rounded-lg shadow-sm border border-slate-100">
+                    <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">期末总人数</p>
+                    <div class="flex items-end space-x-2 mt-1">
+                        <span class="text-2xl font-bold text-slate-800">2348</span>
+                        <span class="text-xs text-green-500 font-medium mb-1">
+                            <i class="fa-solid fa-arrow-up"></i> 3.62%
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Metric 2 -->
+                <div class="bg-white p-4 rounded-lg shadow-sm border border-slate-100">
+                    <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">入职人数</p>
+                    <div class="flex items-end space-x-2 mt-1">
+                        <span class="text-2xl font-bold text-slate-800">102</span>
+                        <span class="text-xs text-green-500 font-medium mb-1">
+                            <i class="fa-solid fa-arrow-up"></i> 12.09%
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Metric 3 -->
+                <div class="bg-white p-4 rounded-lg shadow-sm border border-slate-100">
+                    <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">离职人数</p>
+                    <div class="flex items-end space-x-2 mt-1">
+                        <span class="text-2xl font-bold text-slate-800">73</span>
+                        <span class="text-xs text-red-500 font-medium mb-1">
+                            <i class="fa-solid fa-arrow-up"></i> 37.74%
+                        </span>
+                    </div>
+                    <div class="mt-2 text-xs text-slate-500 bg-slate-50 px-2 py-1 rounded inline-block">
+                        离职率: 3.11%
+                    </div>
+                </div>
+
+                <!-- Metric 4 -->
+                <div class="bg-white p-4 rounded-lg shadow-sm border border-slate-100">
+                    <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">人均工时 (月)</p>
+                    <div class="flex items-end space-x-2 mt-1">
+                        <span class="text-2xl font-bold text-slate-800">186.17h</span>
+                        <span class="text-xs text-green-500 font-medium mb-1">
+                            <i class="fa-solid fa-arrow-down"></i> 13.04%
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Interactive Deep Dive (Tabs) -->
+        <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+            <!-- Tab Navigation -->
+            <div class="flex border-b border-slate-200 bg-slate-50">
+                <button onclick="switchTab('trend')" id="tab-btn-trend" class="px-6 py-4 text-sm font-medium text-teal-600 border-b-2 border-teal-600 focus:outline-none transition-colors hover:text-teal-800">
+                    <i class="fa-solid fa-chart-column mr-2"></i>动态趋势 & 离职根因
+                </button>
+                <button onclick="switchTab('profile')" id="tab-btn-profile" class="px-6 py-4 text-sm font-medium text-slate-500 border-b-2 border-transparent focus:outline-none transition-colors hover:text-slate-700 hover:bg-slate-100">
+                    <i class="fa-solid fa-id-card-clip mr-2"></i>组织画像 (Profile)
+                </button>
+            </div>
+
+            <!-- Tab Content Area -->
+            <div class="p-6">
+                
+                <!-- Tab 1: Trend & Retention Analysis -->
+                <div id="tab-trend" class="tab-content active">
+                    <div class="mb-6">
+                        <h3 class="text-lg font-bold text-slate-800">动态趋势与离职分析</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- Chart 1: Trend -->
+                        <div class="bg-slate-50 p-4 rounded-xl chart-container">
+                            <canvas id="trendChart"></canvas>
+                        </div>
+
+                        <!-- Chart 2: Turnover by Function -->
+                        <div class="bg-slate-50 p-4 rounded-xl chart-container">
+                            <canvas id="deptRiskChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Tenure Analysis -->
+                    <div class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div class="bg-slate-50 p-4 rounded-xl chart-container">
+                            <canvas id="tenureRiskChart"></canvas>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-xl chart-container">
+                            <canvas id="waterfallChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Organization Profile -->
+                <div id="tab-profile" class="tab-content">
+                    <div class="mb-6">
+                        <h3 class="text-lg font-bold text-slate-800">组织画像与人才厚度</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Education -->
+                        <div class="bg-slate-50 p-4 rounded-xl flex flex-col items-center chart-container-sm">
+                            <h4 class="text-sm font-semibold text-slate-600 mb-2">学历分布</h4>
+                            <canvas id="eduChart"></canvas>
+                        </div>
+
+                        <!-- Age -->
+                        <div class="bg-slate-50 p-4 rounded-xl flex flex-col items-center chart-container-sm">
+                            <h4 class="text-sm font-semibold text-slate-600 mb-2">年龄分布</h4>
+                            <canvas id="ageChart"></canvas>
+                            
+                            <p class="text-xs text-center text-slate-500 mt-2">平均年龄 35.3 岁</p>
+                            
+                        </div>
+                        
+                        <!-- Tenure Dist -->
+                        <div class="bg-slate-50 p-4 rounded-xl flex flex-col items-center chart-container-sm">
+                            <h4 class="text-sm font-semibold text-slate-600 mb-2">司龄分布</h4>
+                            <canvas id="tenureDistChart"></canvas>
+                            
+                            <p class="text-xs text-center text-slate-500 mt-2">平均司龄 2.4 年</p>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-8 pt-8 border-t border-slate-200 pb-8 text-center text-slate-400 text-xs">
+            <div class="max-w-4xl mx-auto space-y-2">
+                <p><strong>统计口径说明：</strong></p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <span><i class="fa-solid fa-circle-info mr-1"></i> 在职口径：报告月最后一天在册员工</span>
+                    <span><i class="fa-solid fa-calculator mr-1"></i> 离职率：月度流失人数 / 期末在职</span>
+                </div>
+                <p class="mt-4 opacity-50">© 2025 Human Resources Department. Generated by Copilot.</p>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        // --- 1. Navigation Logic ---
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+            
+            ['trend', 'profile'].forEach(btn => {
+                const btnEl = document.getElementById(`tab-btn-${btn}`);
+                if (btn === tabId) {
+                    btnEl.className = 'px-6 py-4 text-sm font-medium text-teal-600 border-b-2 border-teal-600 focus:outline-none transition-colors hover:text-teal-800';
+                } else {
+                    btnEl.className = 'px-6 py-4 text-sm font-medium text-slate-500 border-b-2 border-transparent focus:outline-none transition-colors hover:text-slate-700 hover:bg-slate-100';
+                }
+            });
+        }
+
+        // --- 2. Chart Rendering ---
+        const colors = {
+            teal: '#0d9488', tealLight: '#99f6e4', slate: '#64748b', slateLight: '#e2e8f0',
+            orange: '#f97316', red: '#ef4444', blue: '#3b82f6', purple: '#8b5cf6',
+            green: '#22c55e'
+        };
+
+        const commonOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'bottom' }
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Chart 1: Trend (Mixed) ---
+            new Chart(document.getElementById('trendChart'), {
+                type: 'bar',
+                data: {"datasets": [{"backgroundColor": "#0d9488", "borderColor": "#0d9488", "data": [1944, 2032, 2129, 2195, 2266, 2348], "label": "\u671f\u672b\u5728\u804c", "order": 1, "type": "line", "yAxisID": "y"}, {"backgroundColor": "#99f6e4", "data": [79, 107, 116, 80, 91, 102], "label": "\u5165\u804c", "order": 2, "type": "bar", "yAxisID": "y1"}, {"backgroundColor": "#ef4444", "data": [37, 27, 56, 53, 53, 73], "label": "\u79bb\u804c", "order": 3, "type": "bar", "yAxisID": "y1"}], "labels": ["2025-06", "2025-07", "2025-08", "2025-09", "2025-10", "2025-11"]},
+                options: {
+                    ...commonOptions,
+                    scales: {
+                        y: { title: { display: true, text: '人数' } },
+                        y1: { position: 'right', grid: { display: false }, title: { display: true, text: '净增' } }
+                    }
+                }
+            });
+
+            // --- Chart 2: Dept Risk ---
+            new Chart(document.getElementById('deptRiskChart'), {
+                type: 'bar',
+                indexAxis: 'y',
+                data: {"datasets": [{"backgroundColor": "#ef4444", "data": [2.58, 3.97, 0.99, 3.33, 4.15, 3.17, 2.48, 4.3], "label": "\u79bb\u804c\u7387 (%)"}, {"backgroundColor": "#0d9488", "data": [4.52, 4.97, 3.31, 5.33, 4.5, 3.87, 4.26, 3.94], "label": "\u5165\u804c\u7387 (%)"}], "labels": ["\u8d22\u52a1\u90e8", "\u603b\u7ecf\u529e", "\u6e20\u9053\u9500\u552e\u90e8", "\u4eba\u529b\u8d44\u6e90\u90e8", "\u5e73\u53f0\u7814\u53d1\u90e8", "\u79fb\u52a8\u5f00\u53d1\u90e8", "\u5927\u5ba2\u6237\u90e8", "\u6570\u636e\u667a\u80fd\u90e8"]},
+                options: commonOptions
+            });
+
+            // --- Chart 3: Tenure Risk ---
+            new Chart(document.getElementById('tenureRiskChart'), {
+                type: 'bar',
+                data: {"datasets": [{"backgroundColor": "#f97316", "data": [6.92, 3.68, 0.0, 2.11, 0.0, 0.0], "label": "\u79bb\u804c\u7387 (%)"}], "labels": ["0-6\u4e2a\u6708", "6\u4e2a\u6708-1\u5e74", "1-3\u5e74", "3-5\u5e74", "5-8\u5e74", "8\u5e74+"]},
+                options: {
+                    ...commonOptions,
+                    plugins: { title: { display: true, text: '分工龄段离职率 (%)' } }
+                }
+            });
+            
+            // --- Chart 4: Waterfall (Net Growth) ---
+            new Chart(document.getElementById('waterfallChart'), {
+                type: 'bar',
+                data: {"datasets": [{"backgroundColor": ["#22c55e", "#22c55e", "#22c55e", "#22c55e", "#22c55e", "#22c55e"], "data": [42, 80, 60, 27, 38, 29], "label": "\u51c0\u589e\u957f"}], "labels": ["2025-06", "2025-07", "2025-08", "2025-09", "2025-10", "2025-11"]},
+                options: {
+                    ...commonOptions,
+                    plugins: { title: { display: true, text: '月度净增瀑布图' } }
+                }
+            });
+
+            // --- Demographics Charts ---
+            const piezoConfig = { responsive: true, maintainAspectRatio: false, cutout: '60%' };
+            
+            new Chart(document.getElementById('eduChart'), {
+                type: 'doughnut',
+                data: {"datasets": [{"backgroundColor": ["#0d9488", "#2dd4bf", "#99f6e4", "#ccfbf1", "#64748b", "#94a3b8", "#cbd5e1", "#e2e8f0"], "data": [1629, 377, 321, 21]}], "labels": ["\u672c\u79d1", "\u7855\u58eb", "\u5927\u4e13", "\u535a\u58eb"]},
+                options: piezoConfig
+            });
+
+            new Chart(document.getElementById('ageChart'), {
+                type: 'doughnut',
+                data: {"datasets": [{"backgroundColor": ["#0d9488", "#2dd4bf", "#99f6e4", "#ccfbf1", "#64748b", "#94a3b8", "#cbd5e1", "#e2e8f0"], "data": [207, 491, 494, 515, 459, 182, 0, 0]}], "labels": ["\u003c=25", "26-30", "31-35", "36-40", "41-45", "46-50", "51-60", "\u003e60"]},
+                options: piezoConfig
+            });
+
+            new Chart(document.getElementById('tenureDistChart'), {
+                type: 'doughnut',
+                data: {"datasets": [{"backgroundColor": ["#0d9488", "#2dd4bf", "#99f6e4", "#ccfbf1", "#64748b", "#94a3b8", "#cbd5e1", "#e2e8f0"], "data": [880, 76, 1392, 0, 0, 0, 0]}], "labels": ["\u003c=1\u5e74", "1-3\u5e74", "3-5\u5e74", "5-8\u5e74", "8-10\u5e74", "10-15\u5e74", "\u003e15\u5e74"]},
+                options: piezoConfig
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+# {{ report_title }}
+
+**报告月份**: {{ report_month }}  
+**生成时间**: {{ generate_time }}  
+**报告周期**: {{ period_start }} 至 {{ period_end }}
+
+---
+
+## 📌 执行摘要
+
+> 本月人力资源核心指标总览（KPI 视觉卡片）
+
+![KPI 卡片]({{ kpi_cards_path }})
+
+| 规模 | 流动 | 工时/考勤 |
+|------|------|----------|
+| 期末在职 **{{ metrics.eop_headcount | int }}** 人 | 离职率 **{{ metrics.turnover_rate }}%** | 人均工时 **{{ attendance.avg_work_hours }}h** |
+| 入职 **{{ metrics.join_count | int }}** 人 | 净增 **{{ metrics.net_change | int }}** 人 | 不完整率 **{{ attendance.incomplete_rate }}%** |
+
+### ✅ 核心发现（Highlights）
+
+- **期末在职人数**: {{ metrics.eop_headcount | int }} 人
+- **入职人数**: {{ metrics.join_count | int }} 人，净增 **{{ metrics.net_change | int }}** 人
+- **离职人数**: {{ metrics.leave_count | int }} 人，离职率 **{{ metrics.turnover_rate }}%**
+- **人均月工作时长**: {{ attendance.avg_work_hours }} 小时
+- **考勤异常**: 打卡不完整率 {{ attendance.incomplete_rate }}%，非准时下班率 {{ attendance.late_leave_rate }}%
+
+{% if metrics.turnover_rate > 5.0 %}
+> ⚠️ **预警**: 本月离职率 ({{ metrics.turnover_rate }}%) 超过 5% 阈值，建议关注员工满意度与保留策略。
+{% endif %}
+
+{% if attendance.avg_work_hours > 200 %}
+> ⚠️ **预警**: 人均月工作时长 ({{ attendance.avg_work_hours }}h) 超过 200 小时，建议关注员工健康与工作强度。
+{% endif %}
+
+---
+
+## 🔄 环比分析（对比 {{ prev_month }}）
+
+### 人力规模环比
+
+| 指标 | 本月 | 上月 | 变化量 | 环比% |
+|------|------|------|--------|------|
+| 期末在职 | {{ metrics.eop_headcount }} | {{ prev_metrics.eop_headcount }} | {{ mom.eop_headcount_delta }} | {{ mom.eop_headcount_rate }}% |
+| 入职人数 | {{ metrics.join_count }} | {{ prev_metrics.join_count }} | {{ mom.join_count_delta }} | {{ mom.join_count_rate }}% |
+| 离职人数 | {{ metrics.leave_count }} | {{ prev_metrics.leave_count }} | {{ mom.leave_count_delta }} | {{ mom.leave_count_rate }}% |
+| 离职率 | {{ metrics.turnover_rate }}% | {{ prev_metrics.turnover_rate }}% | {{ mom.turnover_rate_delta }} | {{ mom.turnover_rate_rate }}% |
+
+### 考勤指标环比
+
+| 指标 | 本月 | 上月 | 变化量 | 环比% |
+|------|------|------|--------|------|
+| 人均工时 | {{ attendance.avg_work_hours }} | {{ prev_attendance.avg_work_hours }} | {{ attendance_mom.avg_work_hours_delta }} | {{ attendance_mom.avg_work_hours_rate }}% |
+| 打卡不完整率 | {{ attendance.incomplete_rate }}% | {{ prev_attendance.incomplete_rate }}% | {{ attendance_mom.incomplete_rate_delta }} | {{ attendance_mom.incomplete_rate_rate }}% |
+| 非准时下班率 | {{ attendance.late_leave_rate }}% | {{ prev_attendance.late_leave_rate }}% | {{ attendance_mom.late_leave_rate_delta }} | {{ attendance_mom.late_leave_rate_rate }}% |
+
+**环比解读**:
+- 期末在职人数环比 {{ mom.eop_headcount_rate }}%，整体规模{{ "扩大" if mom.eop_headcount_delta > 0 else ("下降" if mom.eop_headcount_delta < 0 else "稳定") }}。
+- 离职率环比 {{ mom.turnover_rate_delta }} 个百分点，人员流动{{ "加剧" if mom.turnover_rate_delta > 0 else ("趋缓" if mom.turnover_rate_delta < 0 else "持平") }}。
+
+---
+
+## 📈 人力规模趋势分析
+
+### 近 6 个月人力变动趋势
+
+下图展示了近半年的人力规模变化，包括期末在职人数、每月入职与离职情况。
+
+![人力趋势图]({{ trend_chart_path }})
+
+> **图表提示**：折线代表期末在职规模，柱状代表当月入离职变化。
+
+**趋势解读**:
+- 期末在职人数呈现{{ trend_direction }}趋势
+- 入职与离职保持相对稳定，人员流动处于{{ flow_status }}水平
+
+---
+
+## 🏢 组织维度分析
+
+### Top 10 部门人力分布
+
+按期末在职人数排名前 10 的部门及其入离职情况：
+
+![组织堆叠柱状图]({{ org_chart_path }})
+
+> **图表提示**：可快速识别“高人数+高离职”的重点部门。
+
+### 部门详细数据
+
+| 部门名称 | 期末在职 | 入职 | 离职 | 离职率% |
+|---------|---------|-----|-----|---------|
+{% for _, row in org_summary.iterrows() %}| {{ row['部门名称'] }} | {{ row['期末在职'] }} | {{ row['入职'] }} | {{ row['离职'] }} | {{ row['离职率%'] }} |
+{% endfor %}
+
+---
+
+## 🔍 深化分析：多维度离职率剖析
+
+### 1. 部门维度入离职率分析
+
+识别高离职率部门，针对性制定保留策略。
+
+![部门维度离职率]({{ dept_turnover_path }})
+
+> **图表提示**：右侧条形为入离职率对比，便于识别异常波动。
+
+**Top 5 高离职率部门**：
+
+| 部门名称 | 期末在职 | 入职 | 离职 | 离职率% | 入职率% |
+|---------|---------|-----|-----|---------|---------|
+{% for _, row in dept_turnover.head(5).iterrows() %}| {{ row['维度名称'] }} | {{ row['期末在职'] }} | {{ row['入职'] }} | {{ row['离职'] }} | {{ row['离职率%'] }} | {{ row['入职率%'] }} |
+{% endfor %}
+
+### 2. 职能维度入离职率分析
+
+横向对比不同职能的流动性差异。
+
+![职能维度离职率]({{ function_turnover_path }})
+
+> **图表提示**：建议关注高离职率且规模较大的职能。
+
+**Top 5 高离职率职能**：
+
+| 职能大类 | 期末在职 | 入职 | 离职 | 离职率% | 入职率% |
+|---------|---------|-----|-----|---------|---------|
+{% for _, row in function_turnover.head(5).iterrows() %}| {{ row['维度名称'] }} | {{ row['期末在职'] }} | {{ row['入职'] }} | {{ row['离职'] }} | {{ row['离职率%'] }} | {{ row['入职率%'] }} |
+{% endfor %}
+
+### 3. 工龄分层离职率分析（Cohort by Tenure）
+
+揭示员工流失的关键时间窗口，优化新员工保留计划。
+
+![工龄分层离职率]({{ tenure_turnover_path }})
+
+> **图表提示**：离职率折线聚焦关键流失时间窗。
+
+**工龄分层明细**：
+
+| 工龄段 | 在职人数 | 离职人数 | 离职率% |
+|--------|---------|---------|---------|
+{% for _, row in tenure_turnover.iterrows() %}| {{ row['工龄段'] }} | {{ row['在职人数'] }} | {{ row['离职人数'] }} | {{ row['离职率%'] }} |
+{% endfor %}
+
+**关键发现**：
+{% set max_turnover_idx = tenure_turnover['离职率%'].idxmax() %}
+{% set max_turnover_bucket = tenure_turnover.iloc[max_turnover_idx]['工龄段'] %}
+{% set max_turnover_rate = tenure_turnover.iloc[max_turnover_idx]['离职率%'] %}
+- **高风险窗口**：{{ max_turnover_bucket }} 离职率最高（{{ max_turnover_rate }}%），建议重点关注该阶段员工的职业发展与激励。
+
+### 4. 月度净增长趋势（瀑布图）
+
+可视化入离职对总人数的影响，监控增长动力。
+
+![月度净增长瀑布图]({{ waterfall_path }})
+
+> **图表提示**：柱形展示入离职贡献，折线为期末在职趋势。
+
+**近 6 个月净增长汇总**：
+
+| 月份 | 入职 | 离职 | 净增长 | 期末在职 |
+|------|-----|-----|--------|---------|
+{% for _, row in waterfall_data.iterrows() %}| {{ row['月份'] }} | {{ row['入职'] }} | {{ row['离职'] | abs }} | {{ row['净增长'] }} | {{ row['期末在职'] }} |
+{% endfor %}
+
+---
+
+## 👥 人力结构画像
+
+{% if profile_flags.has_education %}
+### 学历结构分布（Top 8）
+
+![学历结构分布]({{ education_dist_path }})
+
+| 学历 | 人数 |
+|------|------|
+{% for _, row in profile_summary.education.iterrows() %}| {{ row['学历'] }} | {{ row['人数'] }} |
+{% endfor %}
+{% endif %}
+
+{% if profile_flags.has_function %}
+### 职能大类分布（Top 8）
+
+![职能大类分布]({{ function_dist_path }})
+
+| 职能大类 | 人数 |
+|----------|------|
+{% for _, row in profile_summary.function.iterrows() %}| {{ row['职能大类'] }} | {{ row['人数'] }} |
+{% endfor %}
+{% endif %}
+
+{% if profile_flags.has_city %}
+### 工作城市分布（Top 8）
+
+![工作城市分布]({{ city_dist_path }})
+
+| 城市 | 人数 |
+|------|------|
+{% for _, row in profile_summary.city.iterrows() %}| {{ row['城市'] }} | {{ row['人数'] }} |
+{% endfor %}
+{% endif %}
+
+{% if profile_flags.has_age %}
+### 年龄分布
+
+![年龄分布]({{ age_dist_path }})
+
+| 年龄段 | 人数 |
+|--------|------|
+{% for _, row in profile_summary.age.iterrows() %}| {{ row['年龄段'] }} | {{ row['人数'] }} |
+{% endfor %}
+
+{% if profile_flags.has_age_stats %}
+| 指标 | 值 |
+|------|----|
+{% for _, row in profile_summary.age_stats.iterrows() %}| {{ row['指标'] }} | {{ row['值'] }} |
+{% endfor %}
+{% endif %}
+{% endif %}
+
+{% if profile_flags.has_tenure %}
+### 司龄分布
+
+![司龄分布]({{ tenure_dist_path }})
+
+| 司龄段 | 人数 |
+|--------|------|
+{% for _, row in profile_summary.tenure.iterrows() %}| {{ row['司龄段'] }} | {{ row['人数'] }} |
+{% endfor %}
+
+{% if profile_flags.has_tenure_stats %}
+| 指标 | 值 |
+|------|----|
+{% for _, row in profile_summary.tenure_stats.iterrows() %}| {{ row['指标'] }} | {{ row['值'] }} |
+{% endfor %}
+{% endif %}
+{% endif %}
+
+---
+
+## ⏰ 考勤与工时分析
+
+### 考勤异常概览
+
+![考勤异常饼图]({{ attendance_pie_path }})
+
+> **图表提示**：环形图中心为核心比例，便于快速判断异常水平。
+
+**关键指标**:
+- 总出勤天数: {{ attendance.total_days | int }} 天
+- 打卡不完整次数: 占比 {{ attendance.incomplete_rate }}%
+- 非准时下班次数: 占比 {{ attendance.late_leave_rate }}%
+
+### 员工工作时长分布
+
+![工作时长分布]({{ work_hours_dist_path }})
+
+> **图表提示**：分布峰值反映主要人群工时区间。
+
+本月员工工作时长分布呈现{{ hours_distribution_pattern }}态势，平均工作时长为 {{ attendance.avg_work_hours }} 小时。
+
+{% if attendance.incomplete_rate > 10.0 %}
+> 💡 **建议**: 打卡不完整率较高 ({{ attendance.incomplete_rate }}%)，建议加强考勤管理与系统优化。
+{% endif %}
+
+---
+
+## 📋 附录：详细数据表
+
+### Top 10 部门数据表
+
+![部门数据表]({{ org_table_path }})
+
+---
+
+## 🔍 方法论说明
+
+**数据来源**:
+- 员工职务信息表（SCD 缓慢变化维度）
+- 员工打卡记录表（日粒度考勤事实）
+- 组织架构表（树形层级结构）
+
+**关键业务规则**:
+1. **在职判定**: 开始时间 ≤ 月末 且 结束时间 ≥ 月初 且 hr状态 = 'A'
+2. **入职判定**: 入司日期在报告月区间内
+3. **离职判定**: 离司日期在报告月区间内
+4. **组织汇总**: 使用架构长编码前缀匹配实现层级聚合
+5. **考勤聚合**: 先按月过滤，再按员工汇总，计算异常率与工时
+
+**计算公式**:
+- 离职率 = 当月离职人数 / 期末在职人数 × 100%
+- 打卡不完整率 = 打卡不完整次数 / 总出勤天数 × 100%
+- 非准时下班率 = 非准时下班次数 / 总出勤天数 × 100%
+
+---
+
+*本报告由人力数据分析自动化系统生成 | 版本 1.0.0*

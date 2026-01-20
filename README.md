@@ -29,11 +29,10 @@ python -m reporting.generate_report --month 2025-06
 
 ```txt
 reporting/
-└── assets/
-    └── 2025-06/           # 图表素材（PNG 图片用于备份）
+├── assets/
+│   └── 2025-06/           # 图表素材（PNG 图片用于备份）
 reports/
 └── report_2025-06.html    # HTML 交互式报告
-
 ```
 
 ## 📖 详细文档
